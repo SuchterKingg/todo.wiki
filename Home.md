@@ -20,3 +20,19 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig)
 var database = firebase.database()
 ```
+
+Nun muss eine Funktion erstellt werden, die ein TODO Hinzufügt:
+```js
+function add_todo() {
+
+}
+```
+
+Am Anfang habe ich drei Variablen erstellt:
+```js
+function add_todo() {
+    var title = document.getElementById('todo_title').value //Text aus dem Input
+    var desc = document.getElementById('todo_description').value //Text aus dem Input
+    var id = "id" + Math.random().toString(16).slice(2) //Erstellt eine Einzigartige ID
+}
+```

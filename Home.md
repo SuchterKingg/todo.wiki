@@ -192,7 +192,7 @@ Der Name setzt sich aus ``todo_`` und der ID zusammen ``todo_id5291f4e8629c``
 
 **Informationen:**
 Inhalt des TODOs
-```JSON
+```js
 {
     title: "Beispiel Titel",
     desc: "Beispiel beschreibung",

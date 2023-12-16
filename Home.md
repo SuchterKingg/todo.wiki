@@ -200,3 +200,5 @@ Inhalt des TODOs
     id: "id5291f4e8629c"
 }
 ```
+
+Jedes TODO kann über die ID gefunden werden und bearbeitet werden

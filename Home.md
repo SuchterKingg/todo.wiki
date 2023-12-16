@@ -36,3 +36,65 @@ function add_todo() {
     var id = "id" + Math.random().toString(16).slice(2) //Erstellt eine Einzigartige ID
 }
 ```
+
+Um Fehler in der Datenbank zu verhindern, überprüfe ich einige eingaben um keine ``null`` values zu erhalten:
+```js
+function add_todo() {
+    var title = document.getElementById('todo_title').value //Text aus dem Input
+    var desc = document.getElementById('todo_description').value //Text aus dem Input
+    var id = "id" + Math.random().toString(16).slice(2) //Erstellt eine Einzigartige ID
+
+    if (title == "" || title == null) {
+        infobox("Bitte gib einen Namen an", 1)
+        return false
+    }
+
+    if(desc == " " || desc == null) {
+        infobox('Bitte gib eine Beschreibung an', 1)
+        return false;
+    }
+}
+```
+Jetzt müssen alle Daten gespeichert werden:
+```js
+function add_todo() {
+    var title = document.getElementById('todo_title').value //Text aus dem Input
+    var desc = document.getElementById('todo_description').value //Text aus dem Input
+    var id = "id" + Math.random().toString(16).slice(2) //Erstellt eine Einzigartige ID
+
+    if (title == "" || title == null) {
+        infobox("Bitte gib einen Namen an", 1)
+        return false
+    }
+
+    if(desc == " " || desc == null) {
+        infobox('Bitte gib eine Beschreibung an', 1)
+        return false;
+    }
+
+    firebase.database().ref(`todos/todo_${id}`).set({
+        title: title,
+        desc: desc,
+        status: "bearbeitung",
+        id: id
+    })
+}
+```
+
+Um den Nutzer auf dem Neusten stand zu halten habe ich ein Alert System geschrieben:
+```js
+async function infobox(txt, type) {
+    document.getElementById('notify').innerHTML = txt
+
+    document.getElementById('notify').style.display='flex';
+    setTimeout(function() {
+        
+    if(type == 1) {
+        document.getElementById('notify').style.backgroundcolor='rgba(255, 0, 0, 0.671)';
+    }else if(type == 2){
+        document.getElementById('notify').style.backgroundcolor='rgba(0, 255, 0, 0.671)';
+    }
+    document.getElementById('notify').style.display='none';
+    },5000)
+}
+```

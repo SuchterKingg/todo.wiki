@@ -179,3 +179,24 @@ firebase.database().ref('todos').on('child_changed', (snapshot) => {
 
 //^^Seite neuladen wenn ein TODO geändert wird^^
 ```
+
+## Weitere Informationen:
+### DIE ID:
+Die ID wird genutzt um die Informationen von einem TODO zu bekommen.
+Eine ID könnte so Aussehen: ``id5291f4e8629c``
+
+Um zu verstehen wie die daten über die ID gefunden werden muss man verstehen wie so ein TOD aufgebaut ist:
+
+**Name:** 
+Der Name setzt sich aus ``todo_`` und der ID zusammen ``todo_id5291f4e8629c``
+
+**Informationen:**
+Inhalt des TODOs
+```JSON
+{
+    title: "Beispiel Titel",
+    desc: "Beispiel beschreibung",
+    status: "fertig",
+    id: "id5291f4e8629c"
+}
+```

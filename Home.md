@@ -98,3 +98,84 @@ async function infobox(txt, type) {
     },5000)
 }
 ```
+
+### TODO's zur Liste Hinzufügen:
+Die TODO's werden nun für alle Nutzer Synchronisiert und Angezeigt:
+```js
+const firebaseConfig = {
+    apiKey: "AIzaSyCJiUyClTJKl_7yYs9t-fDzrua58foitm4",
+    authDomain: "blackchat-1-72126.firebaseapp.com",
+    databaseURL: "https://blackchat-1-72126-default-rtdb.firebaseio.com",
+    projectId: "blackchat-1-72126",
+    storageBucket: "blackchat-1-72126.appspot.com",
+    messagingSenderId: "144957923199",
+    appId: "1:144957923199:web:d5938846b8df2d710b444a"
+};
+  
+firebase.initializeApp(firebaseConfig)
+var database = firebase.database()
+
+//^^Datenbank^^
+
+firebase.database().ref('todos').on('child_added', (snapshot) => {
+    let list = document.getElementById('content') //TODO Liste 
+    var data = snapshot.val() //Date als Liste
+    var suffix = "" //Der Text wenn das TODO erledigt wurde
+    var edit_button = "" //Button der für bearbeiten oder fertig genutzt wird
+
+    if(data.status == "fertig") {
+        suffix = "(Fertig)"
+        edit_button = `<button onclick="edit('${data.id}')">Eröffnen</button>`
+    }else {
+        suffix = ""
+        edit_button = `<button onclick="edit('${data.id}')">Erledigt</button>`
+    }
+
+    //^^Suffix und Butten Setzen^^
+
+    list.innerHTML += `
+    <div class="todo_card ${data.status}">
+      <p class="title">${data.title} ${suffix}</p>
+      <p class="desc">${data.desc}</p>
+      ${edit_button} <button onclick="del('${data.id}')">Löschen</button>
+    </div>
+    `
+})
+//^^TODO zur Liste hinzufügen^^
+
+
+firebase.database().ref('todos').on('child_removed', (snapshot) => {
+    window.location = ""
+})
+
+//^^Seite neu laden um die Daten anzuzeigen^^
+
+function del(uuid) {
+    firebase.database().ref(`todos/todo_${uuid}`).set({})
+}
+
+//^^TODOS Löschen^^
+
+function edit(id) {
+    var stat = 1; //Startwert (Status)
+    firebase.database().ref(`todos/todo_${id}`).on('value', (obj) => {
+        var data = obj.val() //Daten von ID 
+        stat = data.status //Status Updaten
+    })
+    if(stat == "fertig") {
+        firebase.database().ref(`todos/todo_${id}`).update({
+            status: "bearbeitung" //status ändern
+        })
+    }else {
+        firebase.database().ref(`todos/todo_${id}`).update({
+            status: "fertig" //status ändern
+        })
+    }
+}
+
+firebase.database().ref('todos').on('child_changed', (snapshot) => {
+    window.location = ""
+}) 
+
+//^^Seite neuladen wenn ein TODO geändert wird^^
+```

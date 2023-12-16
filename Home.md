@@ -2,6 +2,9 @@
 Mein MPI Projekt ist eine TODO-APP, die mit einer Realtime-Database verknüpft ist,
 damit alle Personen gleichzeitig alle Änderungen und neue Aufgaben Live sehen.
 
+Die APP ist eigentlich für das Handy allerdings funktioniert sie auch auf dem PC
+[Jetzt Testen](https://starlit-crostata-7ad3bc.netlify.app/)
+
 ## Code:
 ### TODO's hinzufügen:
 
